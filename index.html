@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=375, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tony Hinson - Powerlifting Coach</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hover-animate:hover {
+            transform: scale(1.05);
+            background-color: #333;
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
+        }
+
+        .hover-subtle:hover {
+            background-color: #e5e5e5;
+            color: #000;
+            font-weight: 600;
+        }
+
+        #about h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        #about p {
+            line-height: 1.6;
+            font-size: 1.05rem;
+            max-width: 90%;
+        }
+
+        header.hero {
+            text-align: center;
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        h1.hero-name {
+            text-shadow: 2px 3px 6px rgba(0, 0, 0, .25);
+        }
+
+        /* --- TESTIMONIAL CARD RESPONSIVE SIZING --- */
+        #testimonials .testimonials-scroll {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1rem 1rem 2rem 1rem;
+            padding-left: calc(50vw - 210px);
+            padding-right: calc(50vw - 210px);
+        }
+
+        #testimonials .testimonial-card {
+            flex: 0 0 auto;
+            scroll-snap-align: center;
+            background: #f3f4f6;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            width: 95vw;
+            max-width: 420px;
+            min-width: 0;
+            box-sizing: border-box;
+            margin: 0 auto;
+            transition: box-shadow 0.3s cubic-bezier(.4, 0, .2, 1), transform 0.3s cubic-bezier(.4, 0, .2, 1);
+            scroll-snap-stop: always;
+        }
+
+        #testimonials .testimonial-card:hover {
+            box-shadow: 0 8px 32px rgba(169, 68, 66, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+            transform: translateY(-4px) scale(1.025);
+        }
+
+        #testimonials .testimonial-card.active {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(169, 68, 66, 0.25), 0 4px 12px rgba(0, 0, 0, 0.12);
+            z-index: 5;
+        }
+
+        @media (max-width: 630px) {
+            #testimonials .testimonial-card {
+                width: 85vw;
+                max-width: 320px;
+                min-width: 240px;
+            }
+
+            #testimonials .testimonials-scroll {
+                padding-left: calc(50vw - 160px);
+                padding-right: calc(50vw - 160px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            #testimonials .testimonial-card {
+                width: 82vw;
+                max-width: 280px;
+                min-width: 200px;
+            }
+
+            #testimonials .testimonials-scroll {
+                padding-left: calc(50vw - 140px);
+                padding-right: calc(50vw - 140px);
+            }
+        }
+
+        @media (max-width: 375px) {
+            #testimonials .testimonial-card {
+                width: 78vw;
+                max-width: 260px;
+                min-width: 160px;
+            }
+
+            #testimonials .testimonials-scroll {
+                padding-left: calc(50vw - 130px);
+                padding-right: calc(50vw - 130px);
+            }
+        }
+
+        @media (max-width: 340px) {
+            #testimonials .testimonial-card {
+                width: 75vw;
+                max-width: 240px;
+                min-width: 140px;
+            }
+
+            #testimonials .testimonials-scroll {
+                padding-left: calc(50vw - 120px);
+                padding-right: calc(50vw - 120px);
+            }
+        }
+
+        @media (min-width: 640px) {
+            #testimonials .testimonial-card {
+                width: 80vw;
+                max-width: 420px;
+            }
+        }
+
+        #testimonials .testimonials-scroll {
+            scroll-snap-type: x mandatory;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        #testimonials .testimonials-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-indicators {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 1.5rem;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .scroll-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .scroll-indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .scroll-indicator:hover {
+            transform: scale(1.1);
+        }
+
+        @media (min-width: 1025px) {
+            #testimonials .testimonial-card {
+                width: 350px;
+                max-width: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .font-bold {
+                font-size: 0.75rem;
+            }
+
+            header nav a {
+                font-size: 0.6875rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header .font-bold {
+                font-size: 0.6875rem;
+            }
+
+            header nav a {
+                font-size: 0.625rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            header nav {
+                display: none !important;
+            }
+
+            .mobile-menu-btn {
+                display: flex !important;
+            }
+        }
+
+        @media (min-width: 641px) {
+            .mobile-menu-btn {
+                display: none !important;
+            }
+        }
+
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100vw;
+            background: #fff;
+            z-index: 100;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+            color: #A94442;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        /* --- GALLERY SECTION STYLES --- */
+        #gallery .gallery-scroll {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 1rem 0 2rem 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        #gallery .gallery-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        #gallery .gallery-card {
+            flex: 0 0 auto;
+            scroll-snap-align: center;
+            background: #111;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            border-radius: 0.75rem;
+            width: 95vw;
+            max-width: 260px;
+            min-width: 180px;
+            height: 320px;
+            box-sizing: border-box;
+            margin: 0 auto;
+            border: 1px solid #444;
+            transition: box-shadow 0.3s cubic-bezier(.4, 0, .2, 1), transform 0.3s cubic-bezier(.4, 0, .2, 1);
+            scroll-snap-stop: always;
+            overflow: hidden;
+        }
+
+        #gallery .gallery-card.active {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(169, 68, 66, 0.25), 0 4px 12px rgba(0, 0, 0, 0.12);
+            z-index: 5;
+        }
+
+        #gallery .gallery-card img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 0.75rem;
+        }
+
+        @media (max-width: 630px) {
+            #gallery .gallery-card {
+                max-width: 200px;
+                min-width: 120px;
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #gallery .gallery-card {
+                max-width: 160px;
+                min-width: 100px;
+                height: 180px;
+            }
+        }
+
+        @media (min-width: 640px) {
+            #gallery .gallery-card {
+                max-width: 260px;
+                min-width: 180px;
+                height: 320px;
+            }
+        }
+
+        /* Simple red line header - just add class "redline" to any element */
+        .redline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .redline::before,
+        .redline::after {
+            content: '';
+            height: 3px;
+            background-color: #A94442;
+            flex-grow: 1;
+        }
+
+        @media (max-width: 640px) {
+            .redline {
+                gap: 0.75rem;
+            }
+
+            .redline::before,
+            .redline::after {
+                height: 2.5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .redline::before,
+            .redline::after {
+                height: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-white text-gray-900">
+    <header class="sticky top-0 z-50 bg-white flex justify-between items-center px-6 py-4 relative">
+        <!-- Left: Site Name -->
+        <div class="font-bold text-gray-600 text-xl whitespace-nowrap truncate" style="max-width: 60vw;">
+            Lift A Ton Strength
+        </div>
+        <!-- Right: Navigation -->
+        <nav class="flex space-x-4">
+            <a href="#about" class="text-gray-400 text-base">About</a>
+            <a href="#pricing" class="text-gray-400 text-base">Prices</a>
+            <a href="#contact-form" class="text-gray-400 text-base">Contact</a>
+            <a href="TonyCaseLocal.html" class="text-gray-400 text-base">Case Study</a>
+        </nav>
+        <!-- Hamburger button for mobile -->
+        <button
+            class="mobile-menu-btn flex flex-col justify-center items-center w-8 h-8 ml-2 rounded hover:bg-gray-200 focus:outline-none"
+            aria-label="Open menu" style="display:none;">
+            <span class="block w-5 h-0.5 bg-gray-500 mb-1"></span>
+            <span class="block w-5 h-0.5 bg-gray-500 mb-1"></span>
+            <span class="block w-5 h-0.5 bg-gray-500"></span>
+        </button>
+        <!-- Mobile menu dropdown -->
+        <div class="mobile-menu flex-col absolute left-0 top-full w-full bg-white shadow-lg" style="display:none;">
+            <a href="#about" class="block">About</a>
+            <a href="#pricing" class="block">Prices</a>
+            <a href="#contact-form" class="block">Contact</a>
+            <a href="TonyCaseLocal.html" class="block">Case Studies</a>
+        </div>
+        <script>
+            // Hamburger menu toggle
+            document.addEventListener('DOMContentLoaded', function () {
+                const btn = document.querySelector('.mobile-menu-btn');
+                const menu = document.querySelector('.mobile-menu');
+                if (btn && menu) {
+                    btn.addEventListener('click', function () {
+                        menu.classList.toggle('open');
+                        if (menu.classList.contains('open')) {
+                            menu.style.display = 'flex';
+                        } else {
+                            menu.style.display = 'none';
+                        }
+                    });
+                    // Close menu on link click
+                    menu.querySelectorAll('a').forEach(link => {
+                        link.addEventListener('click', () => {
+                            menu.classList.remove('open');
+                            menu.style.display = 'none';
+                        });
+                    });
+                    // Optional: close menu on outside click
+                    document.addEventListener('click', function (e) {
+                        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                            menu.classList.remove('open');
+                            menu.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        </script>
+    </header>
+    <div class="flex flex-col justify-center items-center w-full bg-black pt-6 pb-2">
+        <img src="LATSLogo.png" alt="Tony Hinson" class="max-w-full h-auto shadow-lg" style="margin-top:0;" />
+    </div>
+    <!-- Removed video from here -->
+    <section id="about" class="w-full px-0 py-16 bg-black">
+        <div class="flex flex-col-reverse md:flex-row items-center gap-12 w-full max-w-6xl mx-auto px-6">
+            <div class="w-full md:w-1/2 text-left">
+                <h2 class="text-xl font-bold text-white mb-4 tracking-wide uppercase">Meet Tony</h2>
+                <p class="text-gray-100 text-base leading-tight mb-4">
+                    Tony Hinson is a certified powerlifting coach who has competed on the world stage, representing at
+                    the highest level of the sport. With years of experience both on the platform and in coaching, he
+                    combines elite-level insight with a personalized, supportive approach to help lifters of all
+                    backgrounds reach their strength goals.
+                </p>
+                <p class="text-gray-100 text-base leading-tight">
+                    With a background that includes stepping onto the world stage, this coach knows what it takes to
+                    compete at the highest level. He brings that same focus and intensity to every athlete he works
+                    with—whether you're chasing your first meet or fine-tuning for a national podium. Backed by years of
+                    experience and a deep understanding of programming, he's here to help you get stronger, and stay in
+                    it for the long run.
+                </p>
+            </div>
+            <div class="w-full md:w-1/2 flex justify-center">
+                <!-- Video moved here in place of the photo -->
+                <video autoplay muted loop playsinline
+                    class="w-full max-w-xl rounded-xl shadow-lg border-t-4 border-black">
+                    <source src="intro.mov.mov" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </section>
+    <section class="w-full py-3 bg-black">
+        <!-- Header Section -->
+        <div class="w-full py-3 bg-black">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="redline text-3xl font-bold uppercase text-white">CASE STUDIES</h2>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="max-w-6xl mx-auto px-6 py-8 sm:py-12">
+            <p class="text-base sm:text-lg text-gray-400 mb-8 sm:mb-10 px-0 sm:px-8 text-center">
+                Explore detailed case studies of lifters who have achieved remarkable results with Lift A Ton Strength.
+                Discover their journeys, challenges, and the strategies that led to their success.
+            </p>
+
+            <div class="flex justify-center">
+                <a href="TonyCaseLocal.html"
+                    class="bg-[#A94442] text-white font-semibold py-4 px-10 rounded-lg w-full sm:w-auto border-2 border-gray-200 text-base sm:text-lg lg:text-xl focus:outline-none text-center flex justify-center items-center"
+                    style="background-color: #A94442; max-width: 360px; box-shadow: none;"
+                    onmouseover="this.style.backgroundColor='#55010F';"
+                    onmouseout="this.style.backgroundColor='#A94442';" tabindex="0">
+                    <span class="w-full text-center flex justify-center items-center"> Case Studies </span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="w-full py-5 bg-black">
+        <style>
+            @media (min-width: 640px) and (max-width: 1023px) {
+                .sneak-peek-card {
+                    max-width: 480px !important;
+                    min-width: 340px;
+                }
+
+                .sneak-peek-card img {
+                    height: 22rem !important;
+                }
+
+                .sneak-peek-card h3 {
+                    font-size: 1.5rem !important;
+                }
+
+                .sneak-peek-card p {
+                    font-size: 1.125rem !important;
+                }
+
+                .sneak-peek-card .card-content {
+                    padding-top: 2rem !important;
+                    padding-bottom: 2rem !important;
+                }
+            }
+        </style>
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="redline text-3xl font-bold uppercase text-white">SNEAK PEEK</h2>
+            <div
+                class="flex flex-col lg:flex-row lg:justify-center lg:items-center items-center justify-center gap-6 lg:gap-10 text-center">
+                <div
+                    class="sneak-peek-card flex flex-col items-center text-center shadow-md rounded-xl max-w-sm lg:max-w-lg w-full bg-black">
+                    <img src="athlete1.jpg" alt="Elite Background"
+                        class="w-full h-64 sm:h-80 md:h-88 lg:h-[400px] object-cover rounded-t-xl mx-auto" />
+                    <div class="card-content flex flex-col items-center px-4 lg:px-6 py-6 lg:py-8">
+                        <h3 class="font-extrabold text-lg md:text-2xl lg:text-xl mt-4 uppercase"
+                            style="color: #A94442;">Coaching
+                            approach.
+                        </h3>
+                        <p class="text-white text-sm md:text-lg lg:text-base mt-4 leading-tight px-2 lg:px-4">
+                            Guided training backed by years of national competition experience.
+                        </p>
+                    </div>
+                </div>
+                <div
+                    class="sneak-peek-card flex flex-col items-center text-center shadow-md rounded-xl max-w-sm lg:max-w-lg w-full bg-black">
+                    <img src="tonystanding.jpg" alt="Personal Approach"
+                        class="w-full h-64 sm:h-80 md:h-88 lg:h-[400px] object-cover rounded-t-xl mx-auto" />
+                    <div class="card-content flex flex-col items-center px-4 lg:px-6 py-6 lg:py-8">
+                        <h3 class="font-extrabold text-lg md:text-2xl lg:text-xl mt-4 uppercase text-white"
+                            style="color: #A94442;">
+                            Personal
+                            approach.
+                        </h3>
+                        <p class="text-white text-sm md:text-lg lg:text-base mt-4 leading-tight px-2 lg:px-4">
+                            Plans tailored for you —no matter your age, level, or personal record.
+                        </p>
+                    </div>
+                </div>
+                <div
+                    class="sneak-peek-card flex flex-col items-center text-center shadow-md rounded-xl max-w-sm lg:max-w-lg w-full bg-black">
+                    <img src="tonysquatting.jpg" alt="Paced Progress"
+                        class="w-full h-64 sm:h-80 md:h-88 lg:h-[400px] object-cover rounded-t-xl mx-auto" />
+                    <div class="card-content flex flex-col items-center px-4 lg:px-6 py-6 lg:py-8">
+                        <h3 class="font-extrabold text-lg md:text-2xl lg:text-xl mt-4 uppercase text-white"
+                            style="color: #A94442;">
+                            Paced
+                            progress.</h3>
+                        <p class="text-white text-sm md:text-lg lg:text-base mt-4 leading-tight px-2 lg:px-4">
+                            We keep it motivating, challenging, and most of all—fun.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="w-full pt-5 pb-8 bg-black">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="redline text-3xl font-bold uppercase text-white">TESTIMONIALS</h2>
+            <div
+                class="testimonials-scroll flex flex-row flex-nowrap overflow-x-auto gap-6 md:gap-8 px-1 md:px-0 justify-start">
+                <!-- Testimonial Card 1: Julia -->
+                <div
+                    class="testimonial-card min-w-[280px] max-w-xs flex-shrink-0 bg-white rounded-xl shadow-md p-6 mx-auto">
+                    <div class="relative z-10">
+                        <p class="text-base md:text-lg text-gray-800 italic mb-4 leading-relaxed">
+                            "He was very flexible and made my program work for me. His response time is great and always
+                            makes
+                            time to call and discuss my lifting."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-[#A94442] rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white text-sm font-bold">J</span>
+                            </div>
+                            <span class="font-semibold text-[#A94442] text-lg">Julia Olejnicak</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial Card 2: Layla -->
+                <div
+                    class="testimonial-card min-w-[280px] max-w-xs flex-shrink-0 bg-white rounded-xl shadow-md p-6 mx-auto">
+                    <div class="relative z-10">
+                        <p class="text-base md:text-lg text-gray-800 italic mb-4 leading-relaxed">
+                            "As one of his earlier athletes, I've seen firsthand how committed he is to the sport of
+                            powerlifting, and how much he cares for every client he has."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-[#A94442] rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white text-sm font-bold">L</span>
+                            </div>
+                            <span class="font-semibold text-[#A94442] text-lg">Layla Obregon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial Card 3: Tanner -->
+                <div
+                    class="testimonial-card min-w-[280px] max-w-xs flex-shrink-0 bg-white rounded-xl shadow-md p-6 mx-auto">
+                    <div class="relative z-10">
+                        <p class="text-base md:text-lg text-gray-800 italic mb-4 leading-relaxed">
+                            "Not only does Tony bring the expertise, knowledge and patience of an elite coach, but he
+                            brings
+                            an
+                            energy and passion that is unmatched."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-[#A94442] rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white text-sm font-bold">T</span>
+                            </div>
+                            <span class="font-semibold text-[#A94442] text-lg">Tanner Jacobi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial Card 4: Kristen -->
+                <div
+                    class="testimonial-card min-w-[280px] max-w-xs flex-shrink-0 bg-white rounded-xl shadow-md p-6 mx-auto">
+                    <div class="relative z-10">
+                        <p class="text-base md:text-lg text-gray-800 italic mb-4 leading-relaxed">
+                            "Whether it's a PR or a missed lift, he always makes me feel like a capable and valued
+                            athlete."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-[#A94442] rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white text-sm font-bold">K</span>
+                            </div>
+                            <span class="font-semibold text-[#A94442] text-lg">Kristen Palmer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial Card 5: Landon -->
+                <div
+                    class="testimonial-card min-w-[280px] max-w-xs flex-shrink-0 bg-white rounded-xl shadow-md p-6 mx-auto">
+                    <div class="relative z-10">
+                        <p class="text-base md:text-lg text-gray-800 italic mb-4 leading-relaxed">
+                            "Tony consistently spends hours researching and fine-tuning individualized programs for his
+                            clients — not because he has to, but because he genuinely cares."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-[#A94442] rounded-full flex items-center justify-center mr-3">
+                                <span class="text-white text-sm font-bold">L</span>
+                            </div>
+                            <span class="font-semibold text-[#A94442] text-lg">Landon Stansberry</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicators -->
+            <div class="scroll-indicators mt-4 flex justify-center gap-2">
+                <div class="scroll-indicator active" data-index="0"></div>
+                <div class="scroll-indicator" data-index="1"></div>
+                <div class="scroll-indicator" data-index="2"></div>
+                <div class="scroll-indicator" data-index="3"></div>
+                <div class="scroll-indicator" data-index="4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="w-full pt-5 pb-8 bg-black">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="redline text-3xl font-bold uppercase text-white">GALLERY</h2>
+            <div class="gallery-scroll">
+                <!-- Gallery Image 1 -->
+                <div class="gallery-card">
+                    <img src="julia.png" alt="Gallery Julia" />
+                </div>
+                <!-- Gallery Image 2 -->
+                <div class="gallery-card">
+                    <img src="boy1.png" alt="Gallery Boy 1" />
+                </div>
+                <!-- Gallery Image 3 -->
+                <div class="gallery-card">
+                    <img src="boy2.jpg" alt="Gallery Boy 2" />
+                </div>
+                <!-- Gallery Image 4 -->
+                <div class="gallery-card">
+                    <img src="girl2.png" alt="Gallery Girl 2" />
+                </div>
+            </div>
+
+            <!-- Gallery Scroll Indicators -->
+            <div class="scroFll-indicators mt-4 flex justify-center gap-2">
+                <div class="scroll-indicator active" data-index="0"></div>
+                <div class="scroll-indicator" data-index="1"></div>
+                <div class="scroll-indicator" data-index="2"></div>
+                <div class="scroll-indicator" data-index="3"></div>
+            </div>
+        </div>
+    </section>
+    <!-- Pricing & Programs Section -->
+    <section id="pricing" class="pt-16 bg-black scroll-mt-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="redline text-3xl font-bold uppercase text-white pb-4">PRICING</h2>
+            <div class="flex flex-col md:flex-row md:space-x-6 items-center justify-center">
+                <!-- Competition Coaching Card -->
+                <div
+                    class="bg-white rounded-xl shadow-lg border-2 border-[#A94442] p-8 flex-1 max-w-md mb-8 md:mb-0 flex flex-col justify-between h-full min-h-[480px]">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">1-on-1 Coaching</h3>
+                        <p class="text-4xl font-extrabold text-[#A94442] mb-4">$90 <span
+                                class="text-lg font-medium text-gray-700">/ month</span></p>
+                        <ul class="list-disc list-inside text-gray-800 mb-6 space-y-2">
+                            <li>Personalized program tailored to your goals and needs</li>
+                            <li>24/7 communication and support via messaging</li>
+                            <li>Meet day coaching and handling</li>
+                            <li>Weight cut protocols and guidance</li>
+                            <li>Regular coach/client check-in calls</li>
+                        </ul>
+                    </div>
+                    <button
+                        class="bg-black text-white font-semibold rounded-lg px-6 py-3 w-full mt-4 hover:bg-gray-900 transition-colors"
+                        onclick="window.location.href='#contact-form'">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- contact-form -->
+    <section id="contact-form"
+        class="flex flex-col justify-center items-center min-h-screen px-6 pt-0 sm:pt-0 pb-12 scroll-mt-40 bg-black"
+        style="margin-top: 0px;">
+        <section class="w-full py-3 pb-0 bg-black">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="redline text-3xl font-bold uppercase text-white">CONTACT US</h2>
+            </div>
+        </section>
+        <div class="text-center mb-8">
+            <p class="text-lg text-white">Let's Get Started!</p>
+            <p class="text-lg text-white">Tony replies within 24 hours.</p>
+        </div>
+        <form class="flex flex-col gap-4 bg-white rounded-xl border-2 border-[#A94442] shadow-lg p-8 max-w-xl w-full">
+            <label class="text-gray-700 font-medium" for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Smith"
+                class="bg-gray-100 rounded-lg px-4 py-3 focus:outline-none" />
+
+            <label class="text-gray-700 font-medium" for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="jane@framer.com"
+                class="bg-gray-100 rounded-lg px-4 py-3 focus:outline-none" />
+
+            <label class="text-gray-700 font-medium" for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Your message..."
+                class="bg-gray-100 rounded-lg px-4 py-3 focus:outline-none"></textarea>
+
+            <button type="submit" class="bg-black text-white font-semibold rounded-lg py-3 mt-2 hover:bg-gray-900">
+                Submit
+            </button>
+        </form>
+    </section>
+
+
+
+    <footer class="bg-gray-100 py-6">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-gray-700">
+                Quick Links:
+                <a href="https://www.instagram.com/tonynosnih/" target="_blank" class="text-blue-500">Instagram</a> |
+                <a href="https://www.youtube.com/@tonynosnih?si=81-GtIIEru4DkFj7&fbclid=PAZXh0bgNhZW0CMTEAAaeqNFo2pZdc_mc4I61M6NWaSgPpnR9U9fA4AGCM3cEeig4d_YhqcKlKSyu4-w_aem_ImCRw4CV_mQkNDIKQxtJhg"
+                    target="_blank" class="text-blue-500">YouTube</a>
+            </p>
+            <p class="text-gray-700 mt-2">Trusted by 10+ competitive lifters</p>
+            <p class="text-gray-700 mt-2">Affiliations: USAPL, IPF</p>
+        </div>
+    </footer>
+
+    <script>
+        // Testimonials scroll functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const testimonialsScroll = document.querySelector('.testimonials-scroll');
+            const scrollIndicators = document.querySelectorAll('#testimonials .scroll-indicator');
+            const testimonialCards = document.querySelectorAll('.testimonial-card');
+
+            if (!testimonialsScroll || scrollIndicators.length === 0) return;
+
+            function updateActiveIndicator() {
+                const scrollLeft = testimonialsScroll.scrollLeft;
+                const cardWidth = testimonialCards[0].offsetWidth + 24;
+                const currentIndex = Math.round(scrollLeft / cardWidth);
+
+                scrollIndicators.forEach((indicator, index) => {
+                    if (index === currentIndex) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+
+                testimonialCards.forEach((card, index) => {
+                    if (index === currentIndex) {
+                        card.classList.add('active');
+                    } else {
+                        card.classList.remove('active');
+                    }
+                });
+            }
+
+            function scrollToTestimonial(index) {
+                const cardWidth = testimonialCards[0].offsetWidth + 24;
+                const scrollPosition = index * cardWidth;
+                testimonialsScroll.scrollTo({
+                    left: scrollPosition,
+                    behavior: 'smooth'
+                });
+            }
+
+            testimonialsScroll.addEventListener('scroll', updateActiveIndicator);
+
+            scrollIndicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    scrollToTestimonial(index);
+                });
+            });
+
+            updateActiveIndicator();
+            function centerFirstCard() {
+                const cardWidth = testimonialCards[0].offsetWidth;
+                const containerWidth = testimonialsScroll.offsetWidth;
+                const scrollPosition = (cardWidth - containerWidth) / 2;
+                testimonialsScroll.scrollLeft = Math.max(0, scrollPosition);
+            }
+            setTimeout(centerFirstCard, 100);
+            window.addEventListener('resize', centerFirstCard);
+        });
+        // Gallery scroll logic (fixed)
+        document.addEventListener('DOMContentLoaded', function () {
+            const galleryScroll = document.querySelector('#gallery .gallery-scroll');
+            const galleryCards = document.querySelectorAll('#gallery .gallery-card');
+            const galleryIndicators = document.querySelectorAll('#gallery .scroll-indicator');
+            if (!galleryScroll || galleryCards.length === 0 || galleryIndicators.length === 0) return;
+            function updateGalleryActiveIndicator() {
+                const scrollLeft = galleryScroll.scrollLeft;
+                const cardWidth = galleryCards[0].offsetWidth + 24;
+                const currentIndex = Math.round(scrollLeft / cardWidth);
+
+                galleryIndicators.forEach((indicator, index) => {
+                    if (index === currentIndex) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+                galleryCards.forEach((card, index) => {
+                    if (index === currentIndex) {
+                        card.classList.add('active');
+                    } else {
+                        card.classList.remove('active');
+                    }
+                });
+            }
+
+            function scrollToGalleryImage(index) {
+                const cardWidth = galleryCards[0].offsetWidth + 24;
+                const scrollPosition = index * cardWidth;
+                galleryScroll.scrollTo({
+                    left: scrollPosition,
+                    behavior: 'smooth'
+                });
+            }
+            galleryScroll.addEventListener('scroll', updateGalleryActiveIndicator);
+            galleryIndicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    scrollToGalleryImage(index);
+                });
+            });
+            updateGalleryActiveIndicator();
+            function centerFirstGalleryCard() {
+                const cardWidth = galleryCards[0].offsetWidth;
+                const containerWidth = galleryScroll.offsetWidth;
+                const scrollPosition = (cardWidth - containerWidth) / 2;
+                galleryScroll.scrollLeft = Math.max(0, scrollPosition);
+            }
+            setTimeout(centerFirstGalleryCard, 100);
+            window.addEventListener('resize', centerFirstGalleryCard);
+        });
+    </script>
+</body>
+
+</html>

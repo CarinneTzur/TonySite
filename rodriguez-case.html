@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tony Rodriguez Powerlifting Case Study</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body { background: #0a0a0a !important; color: #fff; }
+        .case-title { 
+            color: #A94442; 
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+        .case-section { margin-bottom: 2.5rem; }
+        .case-table th, .case-table td { padding: 0.75rem 1.25rem; }
+        .case-table th { 
+            color: #A94442; 
+            font-size: 1.05rem;
+            font-weight: 700;
+            background: #181818;
+            border-bottom: 2px solid #A94442;
+        }
+        .case-table td {
+            background: #181818;
+            border-bottom: 1px solid #232323;
+        }
+        .case-table tr:last-child td { border-bottom: none; }
+        .case-table tr.font-bold td {
+            background: #1e1e1e;
+            color: #fff;
+            font-weight: 800;
+        }
+        .case-quote {
+            background: linear-gradient(90deg, #f7eaea 80%, #f7eaea 100%);
+            color: #181818;
+            border-left: 5px solid #A94442;
+            margin: 2.5rem 0 0.5rem 0;
+            padding: 1.25rem 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 12px 0 rgba(169,68,66,0.08);
+        }
+        .case-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+        @media (min-width: 1024px) {
+            .case-grid {
+                grid-template-columns: 1.1fr 1fr;
+                gap: 3.5rem;
+            }
+            .case-col-results { order: 1; }
+            .case-col-summary { order: 2; }
+        }
+        @media (max-width: 1023.98px) {
+            .case-col-results,
+            .case-col-summary {
+                order: unset;
+            }
+        }
+        @media (max-width: 640px) {
+            .case-section { margin-bottom: 1.25rem; }
+            .case-table th, .case-table td { padding: 0.5rem 0.25rem; font-size: 0.95rem; }
+            .case-quote { padding: 0.75rem 0.75rem; font-size: 1rem; }
+        }
+        @media (max-width: 480px) {
+            .case-table th, .case-table td { font-size: 0.85rem; }
+            .case-quote { font-size: 0.95rem; }
+        }
+        .athlete-badge {
+            display: inline-block;
+            background: #A94442;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            padding: 0.25rem 0.85rem;
+            border-radius: 9999px;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 8px 0 rgba(169,68,66,0.10);
+        }
+        .case-table {
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 2px 16px 0 rgba(0,0,0,0.10);
+        }
+        .case-section h2 {
+            letter-spacing: 0.01em;
+        }
+        .case-section ul li {
+            padding-left: 0.1em;
+        }
+        .case-img-container {
+            background: linear-gradient(120deg, #1e1e1e 60%, #A94442 100%);
+            border-radius: 1rem;
+            box-shadow: 0 4px 24px 0 rgba(169,68,66,0.10);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 2px solid #A94442;
+        }
+        .case-img {
+            width: 100%;
+            object-fit: cover;
+            object-position: top;
+            min-height: 220px;
+            max-height: 340px;
+            display: block;
+            background: #000;
+            transition: transform 0.3s cubic-bezier(.4,2,.6,1);
+        }
+        .case-img:hover {
+            transform: scale(1.025);
+        }
+        .case-summary-list li b {
+            color: #A94442;
+            font-weight: 700;
+        }
+        .case-section ul {
+            margin-top: 0.5rem;
+        }
+        /* Added for smaller quote font */
+        .case-quote-text {
+            font-size: 1.05rem;
+        }
+        @media (min-width: 640px) {
+            .case-quote-text {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-[#0a0a0a] text-white min-h-screen">
+
+    <div class="max-w-5xl mx-auto py-12 px-4 sm:px-8 md:px-12">
+        <a href="TonyCaseLocal.html" class="text-sm text-[#A94442] hover:underline block mb-8 font-semibold tracking-wide transition-colors">&larr; Back to Case Studies</a>
+        <div class="athlete-badge">Powerlifting Transformation</div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold mb-2 case-title tracking-tight">Tony Rodriguez</h1>
+        <p class="text-lg sm:text-xl text-gray-200 mb-8 font-medium tracking-wide">6 Months of Elite Strength Progression</p>
+        <div class="case-grid items-start">
+            <!-- Results (left on desktop), Summary (right on desktop) -->
+            <div class="case-col-results">
+                <div class="case-img-container">
+                    <img 
+                        src="https://hiddengym.net/wp-content/uploads/2019/12/powerlifting.jpg" 
+                        alt="Powerlifting"
+                        class="case-img"
+                    >
+                </div>
+                <div class="case-section">
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-4 case-title">Results</h2>
+                    <div class="overflow-x-auto">
+                        <table class="case-table w-full text-base mb-4 min-w-[340px]">
+                            <thead>
+                                <tr>
+                                    <th class="text-left">Lift</th>
+                                    <th class="text-left">Start</th>
+                                    <th class="text-left">End</th>
+                                    <th class="text-left">Change</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Squat</td>
+                                    <td>285 lbs</td>
+                                    <td>335 lbs</td>
+                                    <td class="font-bold text-[#A94442]">+50 lbs</td>
+                                </tr>
+                                <tr>
+                                    <td>Bench Press</td>
+                                    <td>225 lbs</td>
+                                    <td>255 lbs</td>
+                                    <td class="font-bold text-[#A94442]">+30 lbs</td>
+                                </tr>
+                                <tr>
+                                    <td>Deadlift</td>
+                                    <td>290 lbs</td>
+                                    <td>365 lbs</td>
+                                    <td class="font-bold text-[#A94442]">+75 lbs</td>
+                                </tr>
+                                <tr class="font-bold">
+                                    <td>Total</td>
+                                    <td>800 lbs</td>
+                                    <td>955 lbs</td>
+                                    <td class="text-[#A94442]">+155 lbs</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="case-col-summary">
+                <div class="case-section">
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-4 case-title">Summary</h2>
+                    <ul class="case-summary-list list-none text-base space-y-2">
+                        <li><b>Name:</b> Tony Rodriguez</li>
+                        <li><b>Age:</b> 28</li>
+                        <li><b>Experience:</b> 3 years powerlifting</li>
+                        <li><b>Bodyweight:</b> 198 lbs (89 kg)</li>
+                        <li><b>Duration:</b> 6 months</li>
+                    </ul>
+                </div>
+                <div class="case-section">
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-4 case-title">Key Lessons</h2>
+                    <ul class="list-disc ml-6 text-base space-y-2">
+                        <li>Consistency is more important than perfection</li>
+                        <li>Addressing weak points accelerates progress</li>
+                        <li>Structured programming prevents plateaus</li>
+                        <li>Regular form checks help avoid injury</li>
+                    </ul>
+                </div>
+                <div class="case-section">
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-4 case-title">Approach</h2>
+                    <ul class="list-disc ml-6 text-base space-y-2">
+                        <li>4x per week training: squat, bench, deadlift focus days</li>
+                        <li>Phased programming: high volume &rarr; high intensity &rarr; peaking</li>
+                        <li>Accessory work for weak points (bench lockout, grip, squat depth)</li>
+                        <li>Consistent progressive overload</li>
+                        <li>Tracked progress and adjusted as needed</li>
+                    </ul>
+                </div>
+                <div class="case-quote">
+                    <p class="italic case-quote-text mb-2 font-semibold">
+                        "The systematic approach to training made all the difference. Every session had a purpose, and the progressive overload kept me motivated. The biggest lesson was that consistency beats perfection every time."
+                    </p>
+                    <div class="font-bold text-base sm:text-lg mt-2">- Tony Rodriguez</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

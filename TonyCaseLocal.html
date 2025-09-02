@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Results from Real Athletes - Lift A Ton Strength</title>
+    <meta name="description"
+        content="Discover how real athletes achieved incredible transformations with Lift A Ton Strength. Browse case studies by goal and results.">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        html,
+        body {
+            scroll-behavior: smooth;
+            background: #000 !important;
+        }
+
+        .hover-animate {
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        .hover-animate:hover {
+            transform: scale(1.03);
+            background-color: #f7f7f7;
+            box-shadow: 0 8px 32px 0 rgba(169, 68, 66, 0.10);
+        }
+
+        .case-card {
+            transition: box-shadow 0.3s, transform 0.3s;
+            box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.07);
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .case-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 12px 32px 0 rgba(169, 68, 66, 0.13);
+        }
+
+        .filter-btn {
+            border: 1.5px solid #A94442 !important;
+            color: #A94442 !important;
+            background-color: #fff !important;
+            outline: none;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        }
+
+        .filter-btn.active {
+            background-color: #6c120d !important;
+            color: #fff !important;
+            border-color: #6c120d !important;
+        }
+
+        .filter-btn:not(.active):hover {
+            background-color: #A94442 !important;
+            color: #fff !important;
+            border-color: #A94442 !important;
+        }
+
+        .search-highlight {
+            background-color: #A94442;
+            color: #fff;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+
+        .loading-spinner {
+            border: 3px solid #fff;
+            border-top: 3px solid #A94442;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive tweaks for professional, athletic, engaging look */
+        @media (max-width: 640px) {
+            .case-card {
+                min-width: 0;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .case-card {
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-900">
+    <header class="sticky top-0 z-50 bg-white flex justify-between items-center px-6 py-6 relative">
+        <a href="https://tony-hinson.vercel.app/" class="font-bold text-gray-600 text-xs whitespace-nowrap truncate" style="max-width: 60vw;">
+            Lift A Ton Strength
+        </a>
+    </header>
+
+    <!-- Hero Section (DO NOT CHANGE) -->
+    <section class="py-20 px-6 pb-5" style="background-color: #111;">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1
+                class="text-5xl md:text-7xl font-bold mb-6 text-white">
+                Real Results from Real Athletes
+            </h1>
+            <p class="text-xl"
+                style="color:#b8b8b8; margin-bottom:2rem; max-width:48rem; margin-left:auto; margin-right:auto;">
+                <em>Discover how dedicated athletes transformed their strength, physique, and performance through proven
+                training methods.</em>
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 text-sm">
+                <div class="px-4 py-2 rounded-full" style="background-color:#fff; color:#000;">
+                    <span class="font-bold" style="color:#A94442;" id="totalAthletes">10+</span>
+                    <span style="color:#000;">Athletes Transformed</span>
+                </div>
+                <div class="px-4 py-2 rounded-full" style="background-color:#fff; color:#000;">
+                    <span class="font-bold" style="color:#A94442;">2+</span>
+                    <span style="color:#000;">Subjects Covered</span>
+                </div>
+                <div class="px-4 py-2 rounded-full" style="background-color:#fff; color:#000;">
+                    <span class="font-bold" style="color:#A94442;">100%</span>
+                    <span style="color:#000;">Real Results</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div style="height:20px; background:#111; width:100%;"></div>
+    <div style="height: 20px; background: #111;"></div>
+    
+    <section class="bg-black pt-16 px-4 sm:px-6 pb-1 mt-0">
+        <div class="max-w-6xl mx-auto text-left">
+            <p class="text-sm sm:text-base text-gray-400 mb-1 font-medium">
+                Browse case studies by keyword or filter.
+            </p>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="bg-black py-2 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-6">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search athletes or results..."
+                    class="w-full px-5 py-3 text-base rounded-xl border border-gray-200 shadow-sm focus:ring-2 focus:ring-[#A94442] focus:border-[#A94442] focus:outline-none transition duration-200 bg-white text-black placeholder-gray-400"
+                    style="box-shadow: 0 2px 12px 0 rgba(169, 68, 66, 0.07);"
+                >
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                <div class="flex flex-wrap gap-3 w-full md:w-auto justify-center md:justify-start">
+                    <button
+                        class="filter-btn active min-w-[120px] px-5 py-2.5 rounded-xl font-bold text-base transition-all duration-150 bg-white text-[#A94442] border border-gray-200 shadow-sm hover:bg-[#A94442] hover:text-white focus:bg-[#A94442] focus:text-white active:bg-[#8B3634] active:text-white"
+                        data-filter="all"
+                        style="border: none;"
+                    >
+                        All Cases
+                    </button>
+                    <button
+                        class="filter-btn min-w-[120px] px-5 py-2.5 rounded-xl font-bold text-base transition-all duration-150 bg-white text-[#A94442] border border-gray-200 shadow-sm hover:bg-[#A94442] hover:text-white focus:bg-[#A94442] focus:text-white active:bg-[#8B3634] active:text-white"
+                        data-filter="strength"
+                        style="border: none;"
+                    >
+                        Strength
+                    </button>
+                    <button
+                        class="filter-btn min-w-[120px] px-5 py-2.5 rounded-xl font-bold text-base transition-all duration-150 bg-white text-[#A94442] border border-gray-200 shadow-sm hover:bg-[#A94442] hover:text-white focus:bg-[#A94442] focus:text-white active:bg-[#8B3634] active:text-white"
+                        data-filter="injuries"
+                        style="border: none;"
+                    >
+                        Injuries
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Grid -->
+    <section class="py-5 px-2 sm:px-6" style="background: #000;">
+        <div class="max-w-6xl mx-auto">
+            <div id="caseStudiesGrid"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch">
+            </div>
+            <div id="noResults" class="hidden text-center py-12">
+                <div class="text-white text-xl font-semibold mb-4">No case studies found</div>
+                <p class="text-white">Try adjusting your search or filters</p>
+            </div>
+            <div id="loadMoreContainer" class="text-center mt-12 hidden">
+                <button id="loadMoreBtn"
+                    class="bg-[#A94442] text-white px-8 py-4 rounded-lg font-bold transition-colors hover:bg-[#8B3634] shadow-md">
+                    Load More Case Studies
+                </button>
+                <div id="loadingSpinner" class="hidden mt-4">
+                    <div class="loading-spinner mx-auto"></div>
+                    <p class="text-white mt-2">Loading more case studies...</p>
+                </div>
+            </div>
+            <div id="resultsCount" class="text-center mt-8 text-white text-base font-medium">
+                Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> case studies
+            </div>
+            <div class="w-full" style="height:32px; background:#000;"></div>
+
+            <div style="height: 10px; background: #000;"></div>
+
+
+    <!-- Call to Action -->
+    <section class="w-full py-10 px-2 sm:px-6" style="background: linear-gradient(to right, #6c120d, #6c120d); margin-left:0; margin-right:0;">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold text-white mb-6 tracking-tight">Ready for Your Transformation?</h2>
+            <p class="text-xl text-white mb-8">Join the ranks of successful athletes who've achieved their goals with
+                proven training methods.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html"
+                    class="bg-black text-white px-8 py-4 rounded-lg font-bold transition-colors hover:bg-[#222] shadow"
+                    style="background-color:#000;">
+                    Start Your Journey
+                </a>
+                <a href="programs.html"
+                    class="bg-white text-black px-8 py-4 rounded-lg font-bold transition-colors hover:bg-gray-100 shadow"
+                    style="background-color:#fff;">
+                    View Programs
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-6">
+        <div class="max-w-6xl mx-auto px-2 sm:px-6 text-center">
+            <p class="text-white text-sm sm:text-base">© 2025 Lift A Ton Strength. Built with strength and strategy.</p>
+        </div>
+    </footer>
+
+    <!-- Case Studies Data and Management System -->
+    <script src="case-studies-api.js"></script>
+    <script>
+        // Initialize with default case studies if none exist
+        if (caseStudiesAPI.getAllCaseStudies().length === 0) {
+            const defaultCaseStudies = [
+                {
+                    id: "tony",
+                    name: "Tony Rodriguez",
+                    sport: "Powerlifting",
+                    goal: "Strength",
+                    duration: "6 months",
+                    image: "tony-case.jpg",
+                    results: { squat: "+50lbs", bench: "+30lbs", deadlift: "+75lbs" },
+                    highlight: "Added 155lbs to total in 6 months",
+                    tags: ["powerlifting", "strength"],
+                    date: "2024-12-01",
+                    description: "Tony transformed his powerlifting performance through focused strength training.",
+                    beforeAfter: { before: "Initial total: 800lbs", after: "Final total: 955lbs" }
+                },
+                {
+                    id: "sarah",
+                    name: "Sarah Chen",
+                    sport: "Powerlifting",
+                    goal: "Strength",
+                    duration: "8 months",
+                    image: "sarah-case.jpg",
+                    results: { squat: "+60lbs", bench: "+35lbs", deadlift: "+80lbs" },
+                    highlight: "Recovered from injury and improved performance",
+                    tags: ["powerlifting", "strength", "injuries"],
+                    date: "2024-11-15",
+                    description: "Sarah overcame injury setbacks while achieving significant strength gains.",
+                    beforeAfter: { before: "Injured and weak", after: "Strong and recovered" }
+                },
+                {
+                    id: "mike",
+                    name: "Mike Johnson",
+                    sport: "Powerlifting",
+                    goal: "Strength",
+                    duration: "12 months",
+                    image: "mike-case.jpg",
+                    results: { squat: "+100lbs", bench: "+50lbs", deadlift: "+120lbs" },
+                    highlight: "Added 270lbs to total in 12 months",
+                    tags: ["powerlifting", "strength"],
+                    date: "2024-10-20",
+                    description: "Mike achieved remarkable strength gains through systematic training.",
+                    beforeAfter: { before: "Total: 800lbs", after: "Total: 1070lbs" }
+                }
+            ];
+            defaultCaseStudies.forEach(cs => {
+                try { caseStudiesAPI.addCaseStudy(cs); }
+                catch (e) { console.error('Error adding default case study:', e); }
+            });
+        }
+
+        // Pagination and Display Settings
+        const ITEMS_PER_PAGE = 6;
+        let currentPage = 1;
+        let filteredCases = [];
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let currentSort = 'recent'; // Always most recent
+
+        // Case Study Management Functions
+        function addCaseStudy(data) {
+            try {
+                caseStudiesAPI.addCaseStudy(data);
+                updateTotalCount();
+                renderCaseStudies();
+                return true;
+            } catch (e) {
+                console.error('Error adding case study:', e);
+                return false;
+            }
+        }
+        function updateCaseStudy(id, updates) {
+            try {
+                caseStudiesAPI.updateCaseStudy(id, updates);
+                renderCaseStudies();
+                return true;
+            } catch (e) {
+                console.error('Error updating case study:', e);
+                return false;
+            }
+        }
+        function deleteCaseStudy(id) {
+            try {
+                caseStudiesAPI.deleteCaseStudy(id);
+                updateTotalCount();
+                renderCaseStudies();
+                return true;
+            } catch (e) {
+                console.error('Error deleting case study:', e);
+                return false;
+            }
+        }
+
+        // Filter and search functionality
+        function filterAndSortCases() {
+            const filters = {
+                tags: currentFilter === 'all' ? [] : [currentFilter],
+                sortBy: 'recent' // Always sort by most recent
+            };
+            filteredCases = caseStudiesAPI.searchCaseStudies(currentSearch, filters);
+        }
+
+        function renderCaseStudies() {
+            const grid = document.getElementById('caseStudiesGrid');
+            const noResults = document.getElementById('noResults');
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
+            const resultsCount = document.getElementById('resultsCount');
+
+            filterAndSortCases();
+
+            if (!filteredCases.length) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                loadMoreContainer.classList.add('hidden');
+                resultsCount.classList.add('hidden');
+                return;
+            }
+            noResults.classList.add('hidden');
+            resultsCount.classList.remove('hidden');
+
+            const endIndex = currentPage * ITEMS_PER_PAGE;
+            const casesToShow = filteredCases.slice(0, endIndex);
+
+            document.getElementById('showingCount').textContent = Math.min(casesToShow.length, filteredCases.length);
+            document.getElementById('totalCount').textContent = filteredCases.length;
+
+            if (endIndex < filteredCases.length) {
+                loadMoreContainer.classList.remove('hidden');
+            } else {
+                loadMoreContainer.classList.add('hidden');
+            }
+
+            grid.innerHTML = casesToShow.map((cs, i) => {
+                // Custom link for Tony Rodriguez
+                let storyLink = `${cs.id}-case.html`;
+                if (cs.id === "tony") {
+                    storyLink = "rodriguez-case.html";
+                }
+                return `
+                <div class="case-card hover-animate fade-in rounded-2xl overflow-hidden shadow-lg flex flex-col h-full w-full" style="animation-delay:${i * 0.1}s;">
+                    <div class="relative h-40 sm:h-48 flex-shrink-0" style="background-color: #f3f1ed;">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                            <div class="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide" style="color:#6C120D;">${cs.name}</div>
+                            <div class="text-xs sm:text-sm font-semibold mt-2 text-gray-500">${cs.sport}</div>
+                        </div>
+                    </div>
+                    <div class="p-5 sm:p-6 flex flex-col flex-grow">
+                        <div class="font-bold text-lg sm:text-xl mb-2 sm:mb-3 text-[#6C120D]">${cs.highlight}</div>
+                        <div class="text-xs sm:text-sm text-gray-600 mb-3 font-semibold">${cs.duration} • ${cs.goal}</div>
+                        <div class="space-y-1 sm:space-y-2 mb-4 sm:mb-6 flex-grow">
+                            ${Object.entries(cs.results).map(([k, v]) =>
+                    `<div class="text-xs sm:text-sm flex items-center gap-1">
+                        <span class="font-semibold text-gray-700">${k.charAt(0).toUpperCase() + k.slice(1)}:</span>
+                        <span class="font-bold text-[#6C120D]">${v}</span>
+                    </div>`
+                ).join('')}
+                        </div>
+                        <a href="${storyLink}" 
+                           class="block w-full text-white text-center py-2 sm:py-3 rounded-md font-bold transition-colors text-sm sm:text-base mt-auto"
+                           style="letter-spacing:0.01em; background-color:#6C120D;"
+                           onmouseover="this.style.backgroundColor='#8B1C13'; this.style.color='#fff';"
+                           onmouseout="this.style.backgroundColor='#6C120D'; this.style.color='#fff';">
+                            Read Full Story
+                        </a>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function loadMoreCaseStudies() {
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            loadMoreBtn.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+            setTimeout(() => {
+                currentPage++;
+                renderCaseStudies();
+                loadMoreBtn.classList.remove('hidden');
+                loadingSpinner.classList.add('hidden');
+            }, 1000);
+        }
+
+        function updateTotalCount() {
+            const totalAthletes = document.getElementById('totalAthletes');
+            const stats = caseStudiesAPI.getStatistics();
+            totalAthletes.textContent = `${stats.total}+`;
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', e => {
+            currentSearch = e.target.value;
+            currentPage = 1;
+            renderCaseStudies();
+        });
+        document.getElementById('loadMoreBtn').addEventListener('click', loadMoreCaseStudies);
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', e => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilter = e.target.dataset.filter;
+                currentPage = 1;
+                renderCaseStudies();
+            });
+        });
+
+        // AI Agent Integration Functions (for external use)
+        window.caseStudyManager = {
+            addCaseStudy,
+            updateCaseStudy,
+            deleteCaseStudy,
+            getCaseStudies: () => [...caseStudiesDatabase],
+            getCaseStudy: id => caseStudiesDatabase.find(cs => cs.id === id),
+            getFilteredCases: () => [...filteredCases],
+            refreshDisplay: renderCaseStudies
+        };
+
+        // Initial render
+        updateTotalCount();
+        renderCaseStudies();
+    </script>
+</body>
+
+</html>
